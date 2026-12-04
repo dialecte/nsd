@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-04
+
+### Changed
+
+- **Breaking: requires `@dialecte/core` 0.19.0** (pinned exactly, was 0.18.0). A parent with a wildcard now admits a child it does not declare only in a namespace its wildcard admits. In nsd the only such parent is `Doc`, whose wildcard admits every namespace, so nsd documents, moves and value checks behave as before. An app moves its other dialecte packages to core 0.19.0 with this one, keeping one `@dialecte/core` in its lockfile.
+
 ## [0.9.2] - 2026-12-01
 
 ### Changed
