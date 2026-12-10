@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-10
+
+### Changed
+
+- **Breaking for library copies: runs on `@dialecte/core` 0.21.1** (pinned exactly, was 0.19.0). Load one version of core per page: a copy of core at another version finds no storage kind registered by this one (`PROJECT_STORAGE_NOT_REGISTERED`); stored data is not affected. `tx.addChild` and `tx.ensureChild` now refuse a child the parent does not admit, and a declared child past its `maxOccurs`. In nsd the only wildcard parent is `Doc`, whose wildcard admits every namespace, so nsd documents, moves and value checks behave as before. Content the definition does not know can be added and moved under an element the definition does not know, at any depth. An app moves its other dialecte packages to core 0.21.1 with this one, keeping one `@dialecte/core` in its lockfile.
+
 ## [0.9.3] - 2026-12-04
 
 ### Changed
