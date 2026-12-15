@@ -2,16 +2,25 @@ import type { Config } from './dialecte.config'
 import type { NSD_EXTENSION_MODULES } from '@/v2017A/extensions'
 import type * as Core from '@dialecte/core'
 
-type NsdExtensions = Core.MergedExtensions<typeof NSD_EXTENSION_MODULES>
+type NsdModules = typeof NSD_EXTENSION_MODULES
+type NsdExtensions = Core.MergedExtensions<NsdModules>
 
 export namespace Nsd {
 	export type Project<GenericCustomModules extends Core.ExtensionModules = Record<never, never>> =
-		Core.Project<Config, NsdExtensions & GenericCustomModules>
+		Core.Project<Config, NsdModules & GenericCustomModules>
 	export type Document = Core.Document<Config, NsdExtensions>
 
 	export type ExtendedDocument<
 		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
-	> = Core.ExtendedDocument<Config, NsdExtensions & GenericCustomModules>
+	> = Core.ExtendedDocument<Config, NsdModules & GenericCustomModules>
+
+	export type ExtendedQuery<
+		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
+	> = Core.ExtendedQuery<Config, NsdModules & GenericCustomModules>
+
+	export type ExtendedTransaction<
+		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
+	> = Core.ExtendedTransaction<Config, NsdModules & GenericCustomModules>
 
 	export type Context = Core.Context<Config>
 

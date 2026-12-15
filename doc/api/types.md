@@ -14,11 +14,15 @@ function processLNClass(record: Nsd.TrackedRecord<'LNClass'>) { ... }
 
 ## Type table
 
+In the table below, `Modules` is the package's extension modules and `Extensions` is the same modules merged into one registry.
+
 | Type                                     | Core equivalent                                             | Description                                                                                                                                                |
 | ---------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Nsd.Project<Custom>`                    | `Core.Project<Config, Extensions & Custom>`                 | Project instance returned by `createNsdProject().open()`. `Custom` is the extension modules passed to `createNsdProject`.                                  |
+| `Nsd.Project<Custom>`                    | `Core.Project<Config, Modules & Custom>`                    | Project instance returned by `createNsdProject().open()`. `Custom` is the extension modules passed to `createNsdProject`.                                  |
 | `Nsd.Document`                           | `Core.Document<Config, Extensions>`                         | Per-file accessor returned by `project.openDocument()`.                                                                                                    |
-| `Nsd.ExtendedDocument<Custom>`           | `Core.ExtendedDocument<Config, Extensions & Custom>`        | Document carrying the custom extension modules.                                                                                                            |
+| `Nsd.ExtendedDocument<Custom>`           | `Core.ExtendedDocument<Config, Modules & Custom>`           | Document carrying the custom extension modules.                                                                                                            |
+| `Nsd.ExtendedQuery<Custom>`              | `Core.ExtendedQuery<Config, Modules & Custom>`              | First parameter of a local read verb: core's verbs, the package's groups and every module of `Custom`, all typed.                                          |
+| `Nsd.ExtendedTransaction<Custom>`        | `Core.ExtendedTransaction<Config, Modules & Custom>`        | First parameter of a local write verb: the query and transaction groups of every module, all typed.                                                        |
 | `Nsd.Query`                              | `Core.Query<Config> & Core.QueryExtensions<Extensions>`     | Read-only accessor. Passed as first arg to query extensions.                                                                                               |
 | `Nsd.Transaction`                        | `Core.Transaction<Config> & Core.AllExtensions<Extensions>` | Staged mutation accessor. Also extends `Query` - all read methods are available.                                                                           |
 | `Nsd.TransactionHooks`                   | `Core.TransactionHooks<Config>`                             | Hook definitions for before/after transaction lifecycle events.                                                                                            |
